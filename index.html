@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paulette's Portfolio</title>
+
+   <!-- Standard & modern favicons -->
+  <link rel="icon" type="image/jpeg" sizes="32x32" href="/favicon.jpeg" />
+  <link rel="icon" type="image/jpeg" sizes="16x16" href="/favicon.jpeg" />
+  <link rel="shortcut icon" href="/favicon.jpeg" />
+
+  <!-- Apple / iOS home screen -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.jpeg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#211D28',
+            plum: '#342936',
+            rose: '#A95C78',
+            lilac: '#D9B9DB',
+            blush: '#F1C9C3',
+            cream: '#F6E9D7',
+            paper: '#FBF8F5',
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            marker: ['"Permanent Marker"', 'cursive'],
+            hand: ['Caveat', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ink: #211D28;
+      --plum: #342936;
+      --rose: #A95C78;
+      --lilac: #D9B9DB;
+      --blush: #F1C9C3;
+      --cream: #F6E9D7;
+      --paper: #FBF8F5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ink);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle comic halftone dot texture */
+    .halftone-bg {
+      background-image: radial-gradient(rgba(33, 29, 40, 0.14) 1.25px, transparent 1.25px);
+      background-size: 10px 10px;
+    }
+
+    .halftone-light {
+      background-image: radial-gradient(rgba(251, 248, 245, 0.16) 1.2px, transparent 1.2px);
+      background-size: 11px 11px;
+    }
+
+    /* Hard ink borders & offset comic shadows */
+    .ink-border {
+      border: 3px solid var(--ink);
+    }
+
+    .ink-shadow {
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .ink-shadow-lg {
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .ink-shadow-sm {
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .ink-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ink-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .ink-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Hero comic panel dividers */
+    .hero-skyline {
+      background: linear-gradient(155deg, #D9B9DB 0%, #EAB8C7 48%, #F1C9C3 78%, #F6E9D7 100%);
+    }
+
+    .panel-skew-top {
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+    }
+
+    .panel-skew-mid {
+      clip-path: polygon(0 10%, 100% 0, 100% 86%, 0 100%);
+    }
+
+    .panel-skew-bot {
+      clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* Ink-wipe page transition overlay */
+    #ink-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--ink);
+      transform: translateX(-100%);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #ink-wipe.wipe-in {
+      animation: wipeIn 0.28s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+    }
+
+    #ink-wipe.wipe-out {
+      animation: wipeOut 0.32s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+    }
+
+    @keyframes wipeIn {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0%); }
+    }
+
+    @keyframes wipeOut {
+      from { transform: translateX(0%); }
+      to { transform: translateX(100%); }
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Navigation active highlight */
+    .nav-link.active {
+      color: var(--blush);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--ink);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--rose);
+      border: 2px solid var(--ink);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--blush);
+    }
+
+    /* Parallax smooth transitions */
+    .parallax-layer {
+      transition: transform 0.12s ease-out;
+      will-change: transform;
+    }
+
+    /* Lab ink reveal filter */
+    .ink-reveal-mono {
+      filter: grayscale(100%) contrast(1.35) brightness(0.95);
+      transition: filter 0.35s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .parallax-layer {
+        transform: none !important;
+      }
+    }
+    /* CINEMATIC LANDING PAGE */
+
+  .cinematic-hero {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 96px);
+    min-height: 650px;
+    overflow: hidden;
+
+    background-image: url("./bg2.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+  }
+
+/* Dark gradient on the left for readable text */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(20, 13, 24, 0.92) 0%,
+    rgba(25, 15, 30, 0.78) 18%,
+    rgba(30, 16, 32, 0.38) 38%,
+    rgba(30, 16, 32, 0.06) 60%,
+    transparent 100%
+  );
+}
+
+/* Text positioning */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 760px;
+  padding: 60px 7vw;
+
+  animation: heroEntrance 0.9s ease-out both;
+}
+
+.hero-issue {
+  display: inline-block;
+
+  color: #f5b8d2;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+
+  border-left: 2px solid #f5b8d2;
+  padding-left: 12px;
+  margin-bottom: 25px;
+}
+
+/* Main typography */
+
+.hero-content h1 {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(42px, 5.8vw, 90px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  color: #fff1f4;
+  margin: 0;
+
+  text-shadow: 3px 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #f5a9c8;
+}
+
+/* Subtitle */
+
+.hero-content p {
+  margin-top: 24px;
+  margin-bottom: 32px;
+
+  color: #f6e4ec;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Buttons */
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-buttons button {
+  padding: 13px 20px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hero-primary {
+  background: #efabc8;
+  color: #241a28;
+  border: 1px solid #efabc8;
+}
+
+.hero-primary:hover {
+  background: #fff1f4;
+  border-color: #fff1f4;
+  transform: translateY(-3px);
+}
+
+.hero-secondary {
+  background: rgba(30, 20, 35, 0.45);
+  color: #fff1f4;
+  border: 1px solid rgba(255, 235, 245, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.hero-secondary:hover {
+  background: #efabc8;
+  color: #241a28;
+  border-color: #efabc8;
+  transform: translateY(-3px);
+}
+
+/* Small editorial detail */
+
+.hero-chapter {
+  position: absolute;
+  z-index: 2;
+  right: 25px;
+  bottom: 20px;
+
+  color: rgba(255, 235, 245, 0.8);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+/* Entrance animation */
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .cinematic-hero {
+    min-height: 650px;
+    background-position: 58% center;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cinematic-hero {
+    min-height: 700px;
+    height: calc(100svh - 48px);
+    background-position: 55% center;
+    align-items: flex-end;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(20, 13, 24, 0.98) 0%,
+      rgba(25, 15, 30, 0.82) 25%,
+      rgba(30, 16, 32, 0.28) 55%,
+      rgba(30, 16, 32, 0.03) 100%
+    );
+  }
+
+  .hero-content {
+    padding: 30px 25px 85px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(42px, 10vw, 64px);
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .hero-chapter {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content {
+    animation: none;
+  }
+}
+  </style>
+</head>
+<body class="bg-ink text-ink min-h-screen flex flex-col">
+
+  <!-- INK-WIPE TRANSITION OVERLAY -->
+  <div id="ink-wipe" aria-hidden="true">
+    <div class="text-cream font-marker text-2xl sm:text-4xl tracking-wider opacity-90 flex items-center gap-3">
+      <svg class="w-7 h-7 text-blush" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+      </svg>
+      <span>TURNING PAGE...</span>
+    </div>
+  </div>
+
+  <!-- WINDOW FRAME TOP BAR -->
+  <header class="sticky top-0 z-50 w-full bg-ink border-b-[3px] border-ink text-cream select-none">
+    <div class="flex items-stretch justify-between h-12 sm:h-13">
+      <!-- Left: Sparkle Icon + Nav Links -->
+      <div class="flex items-center px-3 sm:px-5 gap-3 sm:gap-5 overflow-hidden">
+        <button
+          onclick="navigateTo('home')"
+          class="flex items-center gap-2 text-blush hover:text-cream transition-colors shrink-0 focus:outline-none"
+          aria-label="Go to Home"
+        >
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="#F1C9C3" stroke="#211D28"/>
+            <circle cx="12" cy="12" r="1.5" fill="#211D28"/>
+          </svg>
+        </button>
+
+        <!-- Desktop single-row pipe-separated navigation -->
+        <nav class="hidden md:flex items-center font-mono text-xs lg:text-sm tracking-wide" aria-label="Primary Navigation">
+          <span class="text-plum/80 mx-2">|</span>
+          <button class="nav-link active px-2 py-1 hover:text-blush transition-colors" data-page="home" onclick="navigateTo('home')">Home</button>
+          <span class="text-cream/30 mx-2">|</span>
+          <button class="nav-link px-2 py-1 hover:text-blush transition-colors" data-page="about" onclick="navigateTo('about')">About</button>
+          <span class="text-cream/30 mx-2">|</span>
+          <button class="nav-link px-2 py-1 hover:text-blush transition-colors" data-page="projects" onclick="navigateTo('projects')">Projects</button>
+          <span class="text-cream/30 mx-2">|</span>
+          <button class="nav-link px-2 py-1 hover:text-blush transition-colors" data-page="experience" onclick="navigateTo('experience')">Experience</button>
+          <span class="text-cream/30 mx-2">|</span>
+          <button class="nav-link px-2 py-1 hover:text-blush transition-colors" data-page="lab" onclick="navigateTo('lab')">Lab</button>
+          <span class="text-cream/30 mx-2">|</span>
+          <button class="nav-link px-2 py-1 hover:text-blush transition-colors" data-page="journal" onclick="navigateTo('journal')">Journal</button>
+          <span class="text-cream/30 mx-2">|</span>
+          <button class="nav-link px-2 py-1 hover:text-blush transition-colors" data-page="contact" onclick="navigateTo('contact')">Contact</button>
+        </nav>
+
+        <!-- Mobile page label -->
+        <span id="mobile-page-label" class="md:hidden font-mono text-xs uppercase tracking-widest text-blush">
+          Home
+        </span>
+      </div>
+
+      <!-- Right: Retro Window Controls (Desktop) + Hamburger (Mobile) -->
+      <div class="flex items-stretch">
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden px-4 flex items-center justify-center text-cream hover:text-blush border-l border-cream/15"
+          aria-label="Toggle Menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <div class="hidden sm:flex items-center bg-cream text-ink px-3 border-l-[3px] border-ink gap-3 font-mono text-sm font-bold">
+          <span class="leading-none cursor-pointer hover:text-rose" title="Minimize aesthetic">-</span>
+          <span class="leading-none cursor-pointer hover:text-rose" title="Maximize curiosity">□</span>
+          <span class="leading-none cursor-pointer hover:text-rose" title="Never close the tab" onclick="showToast('Nice try! You can\'t close Paulette\'s universe.')">×</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-plum border-t-2 border-ink px-4 py-3 space-y-1 font-mono text-sm">
+      <button class="block w-full text-left py-2 px-3 rounded hover:bg-ink hover:text-blush" onclick="navigateTo('home'); toggleMobileMenu()">00. Home</button>
+      <button class="block w-full text-left py-2 px-3 rounded hover:bg-ink hover:text-blush" onclick="navigateTo('about'); toggleMobileMenu()">01. About</button>
+      <button class="block w-full text-left py-2 px-3 rounded hover:bg-ink hover:text-blush" onclick="navigateTo('projects'); toggleMobileMenu()">02. Projects</button>
+      <button class="block w-full text-left py-2 px-3 rounded hover:bg-ink hover:text-blush" onclick="navigateTo('experience'); toggleMobileMenu()">03. Experience</button>
+      <button class="block w-full text-left py-2 px-3 rounded hover:bg-ink hover:text-blush" onclick="navigateTo('lab'); toggleMobileMenu()">04. Lab</button>
+      <button class="block w-full text-left py-2 px-3 rounded hover:bg-ink hover:text-blush" onclick="navigateTo('journal'); toggleMobileMenu()">05. Journal</button>
+      <button class="block w-full text-left py-2 px-3 rounded hover:bg-ink hover:text-blush" onclick="navigateTo('contact'); toggleMobileMenu()">06. Contact</button>
+    </div>
+  </header>
+
+  <!-- MAIN SPA CONTENT -->
+  <main class="flex-1 w-full">
+
+    <!-- ========================================================= -->
+    <!-- 01. HOME PAGE (HERO MATCHES REFERENCE COMPOSITION)        -->
+    <!-- ========================================================= -->
+    <section id="page-home" class="page-section active">
+
+      <!-- CINEMATIC HERO -->
+<div id="hero-stage" class="cinematic-hero">
+
+      <!-- Readability overlay -->
+      <div class="hero-overlay"></div>
+
+      <!-- Portfolio introduction -->
+      <div class="hero-content">
+
+        <h1>
+          THE INTERNET,<br>
+          ACCORDING TO
+          <span>PAULETTE.</span>
+        </h1>
+
+        <p>
+          IT student. Curious human.<br>
+          Occasionally fights with CSS.
+        </p>
+
+        <div class="hero-buttons">
+
+          <button onclick="navigateTo('projects')"
+            class="hero-primary">
+            EXPLORE MY WORK ↗
+          </button>
+
+          <button onclick="navigateTo('about')"
+            class="hero-secondary">
+            ABOUT ME ↗
+          </button>
+
+        </div>
+
+      </div>
+
+      <span class="hero-chapter">
+        01 / A GIRL, A SCREEN, A STORY.
+      </span>
+
+    </div>
+
+      <!-- HERO BOTTOM BAR -->
+      <div class="w-full bg-ink text-cream border-t-[3px] border-ink px-4 sm:px-8 h-12 flex items-center justify-between">
+        <button
+          onclick="document.getElementById('chapter-index').scrollIntoView({ behavior: 'smooth' })"
+          class="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-widest hover:text-blush transition-colors"
+        >
+          <span class="w-5 h-5 rounded-full border border-cream flex items-center justify-center text-[10px]">↓</span>
+          <span>Scroll to explore</span>
+        </button>
+
+        <div class="flex items-center gap-4 sm:gap-5">
+          <!-- GitHub -->
+          <a href="https://github.com/pau0808" target="_blank" rel="noopener noreferrer" class="hover:text-blush transition-colors" title="GitHub" aria-label="GitHub">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.52 11.52 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+          </a>
+          <span class="text-cream/25">|</span>
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/mary-paulette-marcelo-662a0039a/" target="_blank" rel="noopener noreferrer" class="hover:text-blush transition-colors" title="LinkedIn" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <span class="text-cream/25">|</span>
+          <!-- Email -->
+          <a href="mailto:marypaulettemarcelo@gmail.com" class="hover:text-blush transition-colors" title="Email Mary Paulette Marcelo" aria-label="Email">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+          </a>
+          <span class="text-cream/25">|</span>
+          <!-- Résumé Modal Trigger -->
+          <button onclick="openResumeModal()" class="hover:text-blush transition-colors" title="Résumé (Placeholder)" aria-label="Résumé">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6M8 13h8M8 17h5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- BELOW THE FOLD: CHAPTER INDEX STRIP -->
+      <div id="chapter-index" class="bg-cream halftone-bg py-14 sm:py-20 px-5 sm:px-10 border-b-[3px] border-ink">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-rose font-bold mb-1">
+                Table of Contents
+              </p>
+              <h2 class="font-display text-4xl sm:text-5xl uppercase text-ink tracking-tight">
+                Chapter Index
+              </h2>
+            </div>
+            <p class="font-sans text-sm sm:text-base text-plum max-w-md">
+              An interactive graphic novel disguised as an IT internship portfolio. Pick any chapter to jump straight in.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Chapter 01 -->
+            <button onclick="navigateTo('about')" class="text-left group bg-paper ink-border ink-shadow p-6 hover:bg-blush transition-colors flex flex-col justify-between min-h-[160px]">
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-rose group-hover:text-ink">
+                <span>CH. 01</span>
+                <span>→</span>
+              </div>
+              <div class="mt-4">
+                <h3 class="font-display text-2xl uppercase text-ink">About Me</h3>
+                <p class="text-sm text-plum mt-1">The girl in the machine — background, skills, languages & interests.</p>
+              </div>
+            </button>
+            <!-- Chapter 02 -->
+            <button onclick="navigateTo('projects')" class="text-left group bg-paper ink-border ink-shadow p-6 hover:bg-lilac transition-colors flex flex-col justify-between min-h-[160px]">
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-rose group-hover:text-ink">
+                <span>CH. 02</span>
+                <span>→</span>
+              </div>
+              <div class="mt-4">
+                <h3 class="font-display text-2xl uppercase text-ink">Projects</h3>
+                <p class="text-sm text-plum mt-1">HIVision capstone, systems analysis, web dev & research dossiers.</p>
+              </div>
+            </button>
+            <!-- Chapter 03 -->
+            <button onclick="navigateTo('experience')" class="text-left group bg-paper ink-border ink-shadow p-6 hover:bg-blush transition-colors flex flex-col justify-between min-h-[160px]">
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-rose group-hover:text-ink">
+                <span>CH. 03</span>
+                <span>→</span>
+              </div>
+              <div class="mt-4">
+                <h3 class="font-display text-2xl uppercase text-ink">Experience</h3>
+                <p class="text-sm text-plum mt-1">Leadership, tutoring, volunteer advocacy & certifications.</p>
+              </div>
+            </button>
+            <!-- Chapter 04 -->
+            <button onclick="navigateTo('lab')" class="text-left group bg-ink text-cream ink-border ink-shadow p-6 hover:bg-plum transition-colors flex flex-col justify-between min-h-[160px]">
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-blush">
+                <span>CH. 04</span>
+                <span>→</span>
+              </div>
+              <div class="mt-4">
+                <h3 class="font-display text-2xl uppercase text-cream">The Lab</h3>
+                <p class="text-sm text-cream/80 mt-1">Interactive frontend experiments you can click, drag & play with.</p>
+              </div>
+            </button>
+            <!-- Chapter 05 -->
+            <button onclick="navigateTo('journal')" class="text-left group bg-paper ink-border ink-shadow p-6 hover:bg-lilac transition-colors flex flex-col justify-between min-h-[160px]">
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-rose group-hover:text-ink">
+                <span>CH. 05</span>
+                <span>→</span>
+              </div>
+              <div class="mt-4">
+                <h3 class="font-display text-2xl uppercase text-ink">Journal</h3>
+                <p class="text-sm text-plum mt-1">Notes, reflections & draft writing entries on code and learning.</p>
+              </div>
+            </button>
+            <!-- Chapter 06 -->
+            <button onclick="navigateTo('contact')" class="text-left group bg-rose text-paper ink-border ink-shadow p-6 hover:bg-plum transition-colors flex flex-col justify-between min-h-[160px]">
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-cream">
+                <span>CH. 06</span>
+                <span>→</span>
+              </div>
+              <div class="mt-4">
+                <h3 class="font-display text-2xl uppercase text-paper">Contact</h3>
+                <p class="text-sm text-cream/90 mt-1">Let’s build something thoughtful. To be continued...</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 02. ABOUT PAGE                                            -->
+    <!-- ========================================================= -->
+    <section id="page-about" class="page-section bg-cream halftone-bg min-h-screen py-12 sm:py-16 px-5 sm:px-10">
+      <div class="max-w-[1350px] mx-auto px-6 lg:px-12">
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-ink pb-6 mb-10">
+          <div>
+            <span class="inline-block bg-ink text-blush font-mono text-xs uppercase tracking-widest px-3 py-1 mb-3">
+              Chapter 01: About
+            </span>
+            <h1 class="font-display text-5xl sm:text-6xl uppercase text-ink leading-none">
+              The Girl in the Machine
+            </h1>
+          </div>
+          <p class="font-hand text-2xl sm:text-3xl text-rose -rotate-2">
+            Manila, National Capital Region, PH
+          </p>
+        </div>
+
+        <!-- Bio + Clean Profile Photo Placeholder -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-14">
+          <div class="lg:col-span-2 flex justify-center lg:justify-start">
+        <div class="bg-paper ink-border ink-shadow-lg p-3 -rotate-1">
+
+          <div class="aspect-[4/5] bg-plum border-2 border-ink overflow-hidden">
+            <img
+              src="./id.jpg"
+              alt="Mary Paulette Marcelo"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+
+          <div class="mt-3 flex items-center justify-between font-mono text-[11px] font-bold text-ink">
+            <span>MARY PAULETTE MARCELO</span>
+            <span class="text-rose">4TH YR IT</span>
+          </div>
+
+        </div>
+      </div>
+
+
+          <div class="lg:col-span-10 space-y-5">
+            <div class="bg-paper ink-border ink-shadow p-6 sm:p-8">
+              <h2 class="font-display text-2xl uppercase text-ink mb-3">A little context</h2>
+              <p class="text-base leading-relaxed text-plum mb-4">
+                I am <strong>Mary Paulette Marcelo</strong> (or <strong>Pau</strong>), a fourth-year
+                <strong>Bachelor of Science in Information Technology</strong> student at
+                <strong>San Beda University</strong>.<br> I like building things for the web and understanding the process of designing, building, and understanding how systems work.
+              <p class="text-base leading-relaxed text-plum mb-4">
+                My experiences come from academic projects, research, and student leadership, where I've had the chance to work on web applications, explore systems analysis and design, develop an interest in software quality, and work on technical documentations. I enjoy both the technical and problem-solving aspects of IT, but I'm equally drawn to the creative side of things.
+              <br> <br>Outside academics, I spend my time reading. I love learning, organizing, creating a good design, and communicating ideas.</p>
+              <div class="pt-4 border-t-2 border-ink/15">
+                <p class="font-mono text-xs uppercase tracking-widest text-rose font-bold mb-2">Preferred Internship Roles</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="bg-blush ink-border px-3 py-1 font-mono text-xs font-bold">Web Developer</span>
+                  <span class="bg-lilac ink-border px-3 py-1 font-mono text-xs font-bold">Frontend Developer</span>
+                  <span class="bg-lilac ink-border px-3 py-1 font-mono text-xs font-bold">Tech Support</span>
+                  <span class="bg-cream ink-border px-3 py-1 font-mono text-xs font-bold">System Analyst</span>
+                  <span class="bg-paper ink-border px-3 py-1 font-mono text-xs font-bold">System Quality Assurance</span>
+                  <span class="bg-blush ink-border px-3 py-1 font-mono text-xs font-bold">Software Engineer</span>
+                  <span class="bg-lilac ink-border px-3 py-1 font-mono text-xs font-bold">Network Engineer</span>
+                </div>
+              </div>
+            </div>
+            
+                
+            <!-- Education -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="bg-plum text-cream ink-border ink-shadow p-6">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-blush">Aug 2023 - Present</span>
+                <h3 class="font-display text-2xl uppercase mt-1">San Beda University</h3>
+                <p class="text-sm text-cream/90 mt-1">BS Information Technology (4th Year)</p>
+                <ul class="mt-4 space-y-1.5 text-xs font-mono text-cream/80">
+                  <li>• IT Batch Representative, AY 2026-2027</li>
+                  <li>• Semestral Dean’s List Awardee</li>
+                  <li>• Annual Honor Roll Awardee</li>
+                </ul>
+              </div>
+              <div class="bg-paper ink-border ink-shadow p-6">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-rose">High School Diploma</span>
+                <h3 class="font-display text-2xl uppercase text-ink mt-1">Darwin International School</h3>
+                <p class="text-sm text-plum mt-1">With Academic Excellence</p>
+                <p class="text-xs text-plum/80 mt-3">
+                  Background associated with Creative Writing and STEM.
+                </p>
+              </div>
+            </div>
+            
+          </div>
+          
+        </div>
+        
+
+        <!-- Technical Skills (Grouped by purpose, NO fake percentage bars) -->
+        <div class="mb-14">
+          <h2 class="font-display text-3xl sm:text-4xl uppercase text-ink mb-6">
+            Technical Toolkit
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-paper ink-border ink-shadow-sm p-5">
+              <h3 class="font-mono text-xs uppercase font-bold text-rose mb-3">Programming Languages</h3>
+              <p class="text-sm font-semibold text-ink">C++, C#, Java, Python, PHP, JavaScript</p>
+            </div>
+            <div class="bg-paper ink-border ink-shadow-sm p-5">
+              <h3 class="font-mono text-xs uppercase font-bold text-rose mb-3">Web Development</h3>
+              <p class="text-sm font-semibold text-ink">HTML, CSS, JavaScript, Bootstrap, PHP, MySQL, Frontend Dev</p>
+            </div>
+            <div class="bg-paper ink-border ink-shadow-sm p-5">
+              <h3 class="font-mono text-xs uppercase font-bold text-rose mb-3">Frameworks & Libraries</h3>
+              <p class="text-sm font-semibold text-ink">Spring Boot (Java), Bootstrap, pandas, NumPy</p>
+            </div>
+            <div class="bg-paper ink-border ink-shadow-sm p-5">
+              <h3 class="font-mono text-xs uppercase font-bold text-rose mb-3">Databases & Environments</h3>
+              <p class="text-sm font-semibold text-ink">MySQL, phpMyAdmin, WAMP, VirtualBox, Linux</p>
+            </div>
+            <div class="bg-paper ink-border ink-shadow-sm p-5">
+              <h3 class="font-mono text-xs uppercase font-bold text-rose mb-3">Networking</h3>
+              <p class="text-sm font-semibold text-ink">Cisco Networking, Fundamentals & Advanced, Cisco Packet Tracer</p>
+            </div>
+            <div class="bg-paper ink-border ink-shadow-sm p-5">
+              <h3 class="font-mono text-xs uppercase font-bold text-rose mb-3">Design & Creative</h3>
+              <p class="text-sm font-semibold text-ink">Photoshop coursework, graphic design, design thinking, multimedia, Canva, UI/UX</p>
+            </div>
+            <div class="bg-paper ink-border ink-shadow-sm p-5">
+              <h3 class="font-mono text-xs uppercase font-bold text-rose mb-3">Mobile & App Exposure</h3>
+              <p class="text-sm font-semibold text-ink">FlutterFlow, basic mobile dev, 2D/3D game dev, AR coursework</p>
+            </div>
+            <div class="bg-paper ink-border ink-shadow-sm p-5">
+              <h3 class="font-mono text-xs uppercase font-bold text-rose mb-3">Professional & Research</h3>
+              <p class="text-sm font-semibold text-ink">System analysis & design, technical writing, academic research, leadership, MS Office</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Languages + Personal Interests -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-paper ink-border ink-shadow p-6">
+            <h2 class="font-display text-2xl uppercase text-ink mb-4">Languages</h2>
+            <div class="space-y-3 font-sans text-sm">
+              <div class="flex justify-between border-b border-ink/15 pb-2">
+                <span class="font-bold">English</span>
+                <span class="font-mono text-xs text-plum">Native / Bilingual</span>
+              </div>
+              <div class="flex justify-between border-b border-ink/15 pb-2">
+                <span class="font-bold">Filipino</span>
+                <span class="font-mono text-xs text-plum">Native / Bilingual</span>
+              </div>
+              <div class="flex justify-between border-b border-ink/15 pb-2">
+                <span class="font-bold">Korean</span>
+                <span class="font-mono text-xs text-plum">Professional working (LinkedIn) · Duolingo: 129</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="font-bold">Spanish</span>
+                <span class="font-mono text-xs text-plum">Elementary (LinkedIn) · Duolingo: 11</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-plum/70 font-mono mt-4">
+              * Duolingo scores are listed separately as informal practice metrics, not formal certifications.
+            </p>
+          </div>
+
+          <div class="bg-lilac/45 ink-border ink-shadow p-6">
+            <h2 class="font-display text-2xl uppercase text-ink mb-4">Off-Screen Interests</h2>
+            <p class="text-sm text-plum leading-relaxed mb-4">
+              Stories shape how I think about design and software. When I’m away from the terminal, you’ll usually find me exploring:
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono font-bold">
+              <span class="bg-paper ink-border px-2.5 py-1">Dramas & Movies</span>
+              <span class="bg-paper ink-border px-2.5 py-1">Anime & Documentaries</span>
+              <span class="bg-paper ink-border px-2.5 py-1">Novels, Manga & Manhwa</span>
+              <span class="bg-paper ink-border px-2.5 py-1">Music & Singing</span>
+              <span class="bg-paper ink-border px-2.5 py-1">Drawing & Painting</span>
+              <span class="bg-paper ink-border px-2.5 py-1">Journaling</span>
+              <span class="bg-paper ink-border px-2.5 py-1">Creative Writing</span>
+              <span class="bg-paper ink-border px-2.5 py-1">Knitting</span>
+              <span class="bg-paper ink-border px-2.5 py-1">Comics & Theater</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 03. PROJECTS PAGE                                         -->
+    <!-- ========================================================= -->
+    <section id="page-projects" class="page-section bg-paper halftone-bg min-h-screen py-12 sm:py-16 px-5 sm:px-10">
+      <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+        <div class="border-b-[3px] border-ink pb-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="inline-block bg-rose text-paper font-mono text-xs uppercase tracking-widest px-3 py-1 mb-3">
+              Chapter 02: Archive
+            </span>
+            <h1 class="font-display text-5xl sm:text-6xl uppercase text-ink leading-none">
+              Project Dossiers
+            </h1>
+          </div>
+          <p class="text-sm text-plum max-w-sm">
+            Click any issue to open its full case study with role, tech stack, and verified status notes.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2 mb-8" id="project-filters">
+          <button onclick="filterProjects('all')" class="filter-btn active bg-ink text-cream ink-border px-4 py-1.5 font-mono text-xs font-bold uppercase" data-filter="all">All</button>
+          <button onclick="filterProjects('featured')" class="filter-btn bg-cream text-ink ink-border px-4 py-1.5 font-mono text-xs font-bold uppercase hover:bg-blush" data-filter="featured">Featured</button>
+          <button onclick="filterProjects('technical')" class="filter-btn bg-cream text-ink ink-border px-4 py-1.5 font-mono text-xs font-bold uppercase hover:bg-blush" data-filter="technical">Other Technical</button>
+          <button onclick="filterProjects('research')" class="filter-btn bg-cream text-ink ink-border px-4 py-1.5 font-mono text-xs font-bold uppercase hover:bg-blush" data-filter="research">Research & Docs</button>
+          <button onclick="filterProjects('creative')" class="filter-btn bg-cream text-ink ink-border px-4 py-1.5 font-mono text-xs font-bold uppercase hover:bg-blush" data-filter="creative">Creative & Multimedia</button>
+        </div>
+
+        <!-- Projects Grid (Populated via JS) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 04. EXPERIENCE PAGE                                       -->
+    <!-- ========================================================= -->
+    <section id="page-experience" class="page-section bg-cream halftone-bg min-h-screen py-12 sm:py-16 px-5 sm:px-10">
+      <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+        <div class="border-b-[3px] border-ink pb-6 mb-10">
+          <span class="inline-block bg-ink text-blush font-mono text-xs uppercase tracking-widest px-3 py-1 mb-3">
+            Chapter 03: Timeline
+          </span>
+          <h1 class="font-display text-5xl sm:text-6xl uppercase text-ink leading-none">
+            Experience & Leadership
+          </h1>
+        </div>
+
+        <!-- Sequential Comic Panel Timeline -->
+        <div class="space-y-6">
+          <!-- Panel 1: Leadership -->
+          <div class="bg-paper ink-border ink-shadow p-6 sm:p-8 relative">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="bg-blush ink-border px-3 py-0.5 font-mono text-xs font-bold uppercase">Panel 01 · Leadership</span>
+              <span class="font-mono text-xs text-rose font-bold">San Beda University</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink mb-3">Student & Project Leadership</h2>
+            <ul class="space-y-2 text-sm sm:text-base text-plum">
+              <li><strong>Fourth-Year IT Batch Representative</strong> - Academic Year 2026-2027 (per LinkedIn).</li>
+              <li><strong>Class Beadle & Class / Section President</strong> - Representing peers, relaying announcements, and coordinating class concerns.</li>
+              <li><strong>Group Project Leader</strong> - Coordinating team members, organizing deliverables, leading discussions, and supporting documentation across academic software projects.</li>
+            </ul>
+          </div>
+
+          <!-- Panel 2: Freelance & Tutoring -->
+          <div class="bg-paper ink-border ink-shadow p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="bg-lilac ink-border px-3 py-0.5 font-mono text-xs font-bold uppercase">Panel 02 · Tutoring & Freelance</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink mb-3">Teaching & Commissions</h2>
+            <p class="text-sm sm:text-base text-plum mb-3">
+              Experience tutoring in <strong>Basic Mathematics, Algebra, Mathematics in the Modern World, and basic C++ programming</strong>, plus assistance in English and Korean.
+            </p>
+            <p class="text-sm text-plum/90">
+              Older CV also notes undergraduate-level freelance web development assistance, UI/UX improvements, and full-stack client work (marked for verification before formal publication).
+            </p>
+          </div>
+
+          <!-- Panel 3: Volunteer & Community -->
+          <div class="bg-paper ink-border ink-shadow p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="bg-cream ink-border px-3 py-0.5 font-mono text-xs font-bold uppercase">Panel 03 · Community</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl uppercase text-ink mb-3">Volunteer Involvement</h2>
+            <ul class="space-y-2 text-sm sm:text-base text-plum">
+              <li>• Tree planting activity in Nueva Ecija.</li>
+              <li>• Volunteer work with <strong>Women Waste Warriors</strong> supporting reduce, reuse, recycle advocacy.</li>
+            </ul>
+          </div>
+
+          <!-- Panel 4: Achievements & Certifications -->
+          <div class="bg-plum text-cream ink-border ink-shadow-lg p-6 sm:p-8">
+            <div class="mb-4">
+              <span class="bg-rose text-paper font-mono text-xs font-bold uppercase px-3 py-0.5">Panel 04 · Recognition</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl uppercase mb-4">Achievements & Certifications</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+              <div>
+                <h3 class="font-mono text-xs uppercase text-blush font-bold mb-2">Academic Recognition</h3>
+                <ul class="space-y-1.5 text-cream/90">
+                  <li>• Consistent Dean’s List (1st yr 1st sem – 4th yr 1st sem; verify final coverage)</li>
+                  <li>• Semestral Dean’s List Awardee</li>
+                  <li>• Annual Honor Roll Awardee</li>
+                  <li>• High School Academic Excellence Awardee</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="font-mono text-xs uppercase text-blush font-bold mb-2">Certifications</h3>
+                <ul class="space-y-3 text-cream/90">
+                  <li>
+                    <strong>Principles of Graphic Design</strong> - UP Open University<br />
+                    <span class="font-mono text-xs text-cream/70">Feb 13-Mar 28, 2023 · 16 hrs · Issued Mar 29, 2023</span>
+                  </li>
+                  <li>
+                    <strong>Build on Stellar Bootcamp</strong> - Rise In / San Beda University, Manila<br />
+                    <span class="font-mono text-xs text-cream/70">Issued June 05, 2026</span>
+                  </li>
+                  <li>
+                    <strong>AI Today and Tomorrow: Exploring the Current Landscape and Future Possibilities</strong> - Bedan Information Technology Society / San Beda University, Manila<br />
+                    <span class="font-mono text-xs text-cream/70">Issued December 03, 2025</span>
+                  </li>
+                   <li>
+                    <strong>Technopreneurship Seminar</strong> - Bedan Information Technology Society / San Beda University, Manila<br />
+                    <span class="font-mono text-xs text-cream/70">Issued January 26 2026</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 05. LAB PAGE (REAL WORKING EXPERIMENTS)                   -->
+    <!-- ========================================================= -->
+    <section id="page-lab" class="page-section bg-ink text-cream halftone-light min-h-screen py-12 sm:py-16 px-5 sm:px-10">
+      <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+        <div class="border-b-[3px] border-cream/25 pb-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="inline-block bg-blush text-ink font-mono text-xs uppercase tracking-widest px-3 py-1 mb-3 font-bold">
+              Chapter 04: Frontend Playground
+            </span>
+            <h1 class="font-display text-5xl sm:text-6xl uppercase text-cream leading-none">
+              The Lab
+            </h1>
+          </div>
+          <p class="text-sm text-cream/80 max-w-sm">
+            Four interactive browser experiments built right into this portfolio. Click, drag, type, and break nothing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Experiment 01: Comic Palette Generator -->
+          <div class="bg-paper text-ink ink-border ink-shadow-lg p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-bold uppercase text-rose">Experiment 01</span>
+              <span class="font-mono text-[10px] bg-cream border border-ink px-2 py-0.5">Click swatch to copy</span>
+            </div>
+            <h2 class="font-display text-2xl uppercase mb-4">Comic Palette Generator</h2>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-5">
+              <button onclick="copyColor('#211D28')" class="h-14 ink-border hover:scale-105 transition-transform" style="background:#211D28" title="#211D28"></button>
+              <button onclick="copyColor('#342936')" class="h-14 ink-border hover:scale-105 transition-transform" style="background:#342936" title="#342936"></button>
+              <button onclick="copyColor('#A95C78')" class="h-14 ink-border hover:scale-105 transition-transform" style="background:#A95C78" title="#A95C78"></button>
+              <button onclick="copyColor('#D9B9DB')" class="h-14 ink-border hover:scale-105 transition-transform" style="background:#D9B9DB" title="#D9B9DB"></button>
+              <button onclick="copyColor('#F1C9C3')" class="h-14 ink-border hover:scale-105 transition-transform" style="background:#F1C9C3" title="#F1C9C3"></button>
+              <button onclick="copyColor('#F6E9D7')" class="h-14 ink-border hover:scale-105 transition-transform" style="background:#F6E9D7" title="#F6E9D7"></button>
+            </div>
+            <div id="palette-preview" class="ink-border p-4 transition-colors" style="background:#F1C9C3; color:#211D28">
+              <p class="font-mono text-xs font-bold" id="palette-hex">Selected: #F1C9C3 (Click any swatch)</p>
+              <p class="font-display text-xl uppercase mt-1">Live Panel Preview</p>
+            </div>
+          </div>
+
+          <!-- Experiment 02: Magnetic Ink Buttons -->
+          <div class="bg-paper text-ink ink-border ink-shadow-lg p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase text-rose">Experiment 02</span>
+              <h2 class="font-display text-2xl uppercase mt-1 mb-2">Magnetic Ink Buttons</h2>
+              <p class="text-sm text-plum mb-6">Hover near either button to feel it subtly pull toward your cursor.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6 py-8 bg-cream ink-border halftone-bg">
+              <button class="magnetic-btn bg-blush text-ink ink-border ink-shadow px-6 py-3 font-display uppercase tracking-wider text-base">
+                Pull Me →
+              </button>
+              <button class="magnetic-btn bg-ink text-cream border-[3px] border-plum ink-shadow px-6 py-3 font-display uppercase tracking-wider text-base">
+                Or Me ツ
+              </button>
+            </div>
+          </div>
+
+          <!-- Experiment 03: Speech Bubble Generator -->
+          <div class="bg-paper text-ink ink-border ink-shadow-lg p-6">
+            <span class="font-mono text-xs font-bold uppercase text-rose">Experiment 03</span>
+            <h2 class="font-display text-2xl uppercase mt-1 mb-4">Speech Bubble Generator</h2>
+            <div class="flex flex-col sm:flex-row gap-3 mb-5">
+              <input
+                id="bubble-input"
+                type="text"
+                value="I swear it worked on localhost."
+                oninput="updateSpeechBubble()"
+                class="flex-1 bg-cream ink-border px-3 py-2 text-sm font-sans focus:outline-none focus:bg-paper"
+                placeholder="Type a comic line..."
+              />
+              <select
+                id="bubble-mood"
+                onchange="updateSpeechBubble()"
+                class="bg-cream ink-border px-3 py-2 font-mono text-xs font-bold focus:outline-none"
+              >
+                <option value="calm">Calm</option>
+                <option value="dramatic">Dramatic</option>
+                <option value="whisper">Whisper</option>
+              </select>
+            </div>
+            <div class="bg-lilac/40 ink-border p-6 flex items-center justify-center min-h-[110px]">
+              <div id="bubble-output" class="relative bg-paper ink-border ink-shadow px-5 py-3 font-hand text-2xl text-ink max-w-sm text-center">
+                I swear it worked on localhost.
+              </div>
+            </div>
+          </div>
+
+          <!-- Experiment 04: Halftone Ink-Reveal Canvas -->
+          <div class="bg-paper text-ink ink-border ink-shadow-lg p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-bold uppercase text-rose">Experiment 04</span>
+              <button onclick="toggleInkReveal()" class="bg-ink text-cream font-mono text-xs px-3 py-1 hover:bg-rose transition-colors">
+                Toggle Mode
+              </button>
+            </div>
+            <h2 class="font-display text-2xl uppercase mb-2">Halftone Ink-Reveal</h2>
+            <p class="text-sm text-plum mb-4">Hover or tap the panel to switch between monochrome ink sketch and full sunset color.</p>
+            <div
+              id="ink-reveal-box"
+              class="ink-reveal-mono hover:filter-none cursor-pointer ink-border overflow-hidden h-44 bg-gradient-to-br from-lilac via-blush to-rose relative flex items-center justify-center"
+              onclick="toggleInkReveal()"
+            >
+              <div class="absolute inset-0 halftone-bg"></div>
+              <div class="relative z-10 text-center">
+                <p class="font-marker text-4xl text-ink drop-shadow-[3px_3px_0_#F6E9D7]">SUNSET INK</p>
+                <p class="font-mono text-xs font-bold bg-cream ink-border px-2 py-0.5 mt-2 inline-block">
+                  Hover / Click to reveal
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 06. JOURNAL PAGE (DRAFT PLACEHOLDERS)                     -->
+    <!-- ========================================================= -->
+    <section id="page-journal" class="page-section bg-paper halftone-bg min-h-screen py-12 sm:py-16 px-5 sm:px-10">
+      <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+        <div class="border-b-[3px] border-ink pb-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="inline-block bg-ink text-blush font-mono text-xs uppercase tracking-widest px-3 py-1 mb-3">
+              Chapter 05: Zine
+            </span>
+            <h1 class="font-display text-5xl sm:text-6xl uppercase text-ink leading-none">
+              Journal
+            </h1>
+          </div>
+          <p class="font-mono text-xs bg-blush ink-border px-3 py-1.5 font-bold">
+            Draft entries only - awaiting Paulette’s writing
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-8">
+          <button onclick="filterJournal('all')" class="jfilter-btn bg-ink text-cream ink-border px-3 py-1 font-mono text-xs font-bold uppercase" data-jfilter="all">All</button>
+          <button onclick="filterJournal('code')" class="jfilter-btn bg-cream text-ink ink-border px-3 py-1 font-mono text-xs font-bold uppercase" data-jfilter="code">Code</button>
+          <button onclick="filterJournal('learning')" class="jfilter-btn bg-cream text-ink ink-border px-3 py-1 font-mono text-xs font-bold uppercase" data-jfilter="learning">Learning</button>
+          <button onclick="filterJournal('research')" class="jfilter-btn bg-cream text-ink ink-border px-3 py-1 font-mono text-xs font-bold uppercase" data-jfilter="research">Research</button>
+          <button onclick="filterJournal('creative')" class="jfilter-btn bg-cream text-ink ink-border px-3 py-1 font-mono text-xs font-bold uppercase" data-jfilter="creative">Creative</button>
+        </div>
+
+        <div id="journal-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 07. CONTACT PAGE ("TO BE CONTINUED...")                   -->
+    <!-- ========================================================= -->
+    <section id="page-contact" class="page-section bg-gradient-to-br from-lilac via-blush to-cream halftone-bg min-h-screen py-14 sm:py-20 px-5 sm:px-10">
+      <div class="max-w-[1250px] mx-auto px-6 lg:px-12">
+        <div class="text-center25b-12">
+          <span class="font-marker text-2xl sm:text-3xl text-rose -rotate-2 inline-block mb-2">
+            TO BE CONTINUED...
+          </span>
+          <h1 class="font-display text-5xl sm:text-7xl uppercase text-ink leading-none">
+            Let’s Talk
+          </h1>
+          <p class="text-base text-plum max-w-xl mx-auto mt-3">
+            Open to IT internship opportunities in web development, frontend, systems analysis, QA, software engineering, and networking.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Direct Links -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-paper ink-border ink-shadow p-6">
+              <p class="font-mono text-xs uppercase font-bold text-rose mb-2">Professional Email</p>
+              <p class="font-mono text-sm font-bold text-ink break-all mb-4">marypaulettemarcelo@gmail.com</p>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyEmail()" class="ink-btn bg-blush ink-border ink-shadow-sm px-4 py-2 font-mono text-xs font-bold uppercase">
+                  Copy Email
+                </button>
+                <a href="mailto:marypaulettemarcelo@gmail.com" class="ink-btn bg-ink text-cream ink-border ink-shadow-sm px-4 py-2 font-mono text-xs font-bold uppercase">
+                  Open Mail App
+                </a>
+              </div>
+            </div>
+
+            <div class="bg-plum text-cream ink-border ink-shadow p-6 space-y-3">
+              <p class="font-mono text-xs uppercase font-bold text-blush">Elsewhere Online</p>
+              <a href="https://github.com/pau0808" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between border-b border-cream/20 pb-2 hover:text-blush transition-colors">
+                <span class="font-display text-xl uppercase">GitHub</span>
+                <span class="font-mono text-xs">@pau0808 →</span>
+              </a>
+              <a href="https://www.linkedin.com/in/mary-paulette-marcelo-662a0039a/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between border-b border-cream/20 pb-2 hover:text-blush transition-colors">
+                <span class="font-display text-xl uppercase">LinkedIn</span>
+                <span class="font-mono text-xs">Mary Paulette Marcelo →</span>
+              </a>
+              <button onclick="openResumeModal()" class="w-full flex items-center justify-between pt-1 hover:text-blush transition-colors text-left">
+                <span class="font-display text-xl uppercase">Résumé PDF</span>
+                <span class="font-mono text-xs text-blush">[Placeholder]</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 bg-paper ink-border ink-shadow-lg p-6 sm:p-8">
+            <h2 class="font-display text-2xl uppercase text-ink mb-4">Send a Message</h2>
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-mono text-xs font-bold uppercase mb-1">Your Name</label>
+                  <input required type="text" class="w-full bg-cream ink-border px-3 py-2.5 text-sm focus:outline-none focus:bg-paper" placeholder="Jane Recruiter" />
+                </div>
+                <div>
+                  <label class="block font-mono text-xs font-bold uppercase mb-1">Email Address</label>
+                  <input required type="email" class="w-full bg-cream ink-border px-3 py-2.5 text-sm focus:outline-none focus:bg-paper" placeholder="jane@company.com" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-mono text-xs font-bold uppercase mb-1">Message</label>
+                <textarea required rows="4" class="w-full bg-cream ink-border px-3 py-2.5 text-sm focus:outline-none focus:bg-paper" placeholder="Hi Paulette, we’d love to chat about an internship opportunity..."></textarea>
+              </div>
+              <button type="submit" class="ink-btn bg-ink text-cream font-display uppercase tracking-wider px-6 py-3 ink-border ink-shadow">
+                Send Message →
+              </button>
+            </form>
+            <div id="contact-success" class="hidden mt-4 bg-blush ink-border p-4 font-mono text-xs font-bold text-ink">
+              Message noted! (This is a client-side demo form - you can also email marypaulettemarcelo@gmail.com directly.)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="project-modal" class="hidden fixed inset-0 z-[100] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-paper ink-border ink-shadow-lg max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button onclick="closeProjectModal()" class="absolute top-4 right-4 bg-ink text-cream w-9 h-9 font-mono font-bold hover:bg-rose transition-colors" aria-label="Close modal">×</button>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- RÉSUMÉ PLACEHOLDER MODAL -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-[100] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-paper ink-border ink-shadow-lg max-w-md w-full p-6 sm:p-8 relative text-center">
+      <button onclick="closeResumeModal()" class="absolute top-3 right-3 bg-ink text-cream w-8 h-8 font-mono font-bold hover:bg-rose">×</button>
+      <span class="font-mono text-xs uppercase font-bold text-rose">Placeholder</span>
+      <h3 class="font-display text-3xl uppercase text-ink mt-1 mb-3">Updated Résumé</h3>
+      <p class="text-sm text-plum mb-5">
+        Your updated PDF résumé isn’t linked yet. Once finalized, attach the file path here so recruiters can download it directly.
+      </p>
+      <button onclick="closeResumeModal()" class="ink-btn bg-blush ink-border ink-shadow-sm px-5 py-2 font-mono text-xs font-bold uppercase">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] bg-ink text-cream ink-border px-5 py-2.5 font-mono text-xs uppercase tracking-wider opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied!
+  </div>
+
+  <script>
+    // ---------------------------------------------------------
+    // DATA: PROJECTS (Verified vs. Placeholder Notes Included)
+    // ---------------------------------------------------------
+    const PROJECTS = [
+      {
+        id: 'hivision',
+        category: 'featured',
+        tag: 'Featured · Capstone',
+        title: 'HIVision: A Web Application for HIV Risk Assessment, Trend Analysis, and Prevention Education',
+        summary: 'Capstone web app focused on HIV prevention education, rule-based risk assessment, trend visualizations, and testing center discovery.',
+        tech: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'WAMP', 'Python', 'Leaflet / OpenStreetMap'],
+        status: 'Capstone Project - verify final implemented vs. planned features before publishing.',
+        problem: 'Accessible, stigma-free HIV educational resources and testing center locations are often scattered across different platforms.',
+        objectives: 'Provide an approachable web experience for prevention education, rule-based risk assessment, and short-term trend visualization.',
+        role: 'Project leader; verify exact individual coding contributions before final publication.',
+        notes: 'Important: HIVision is not a substitute for professional medical advice or diagnosis.',
+        color: 'bg-blush',
+      },
+      {
+        id: 'lolitas',
+        category: 'featured',
+        tag: 'Featured · Systems Analysis',
+        title: "Online Reservation and Billing System of Lolita's Catering Services",
+        summary: 'Academic Systems Analysis and Design project mapping reservation workflows, client requirements, and billing processes.',
+        tech: ['Systems Analysis & Design', 'Requirements Gathering', 'Documentation', 'Process Modeling'],
+        status: 'Academic Systems Analysis & Design project.',
+        problem: 'Manual reservation and billing processes for catering services can cause scheduling conflicts and documentation delays.',
+        objectives: 'Analyze business workflows and design a structured online reservation and billing system proposal.',
+        role: 'Group project leader and documentation contributor.',
+        notes: 'No unverified payment gateways or live integrations are claimed.',
+        color: 'bg-lilac',
+      },
+      {
+        id: 'gods',
+        category: 'featured',
+        tag: 'Featured · Frontend',
+        title: 'GODS - Game Over? Defy the System / Credit Haven',
+        summary: 'First-year frontend concept for a game credits store focused on visual presentation and page construction.',
+        tech: ['HTML', 'CSS', 'Frontend Design'],
+        status: '1st-year frontend academic concept.',
+        problem: 'Translating a gaming-inspired storefront concept into a cohesive, user-facing webpage.',
+        objectives: 'Build early frontend layout and visual styling experience.',
+        role: 'Frontend developer / student team member.',
+        notes: 'No backend e-commerce or live payment integration claimed.',
+        color: 'bg-cream',
+      },
+      {
+        id: 'other-tech',
+        category: 'technical',
+        tag: 'Coursework · Technical',
+        title: 'Database, Web Programming, Networking & Integrative Labs',
+        summary: 'Collection of academic exercises covering SQL/MySQL, Web Programming 1 & 2, Cisco Packet Tracer labs, Linux/VirtualBox, and a FlutterFlow chatbot.',
+        tech: ['SQL', 'MySQL', 'phpMyAdmin', 'Cisco Packet Tracer', 'VirtualBox', 'Linux', 'FlutterFlow'],
+        status: 'Ongoing academic coursework archive.',
+        problem: 'Building foundational fluency across databases, networking, OS virtualization, and application integration.',
+        objectives: 'Apply classroom concepts in hands-on technical labs.',
+        role: 'Individual and group coursework.',
+        notes: 'Individual screenshots and project titles can be added as archived.',
+        color: 'bg-paper',
+      },
+      {
+        id: 'research-retail',
+        category: 'research',
+        tag: 'Research & Docs',
+        title: 'Clustering and Association Rule Mining on Retail Transaction Data',
+        summary: 'Research in Information Technology paper exploring analytical techniques on retail transaction datasets.',
+        tech: ['Research', 'Data Analysis', 'Academic Writing'],
+        status: 'Verify exact title, methodology, dataset, and findings before publishing full paper.',
+        problem: 'Identifying meaningful customer purchasing patterns in retail transaction records.',
+        objectives: 'Apply clustering and association rule mining concepts and present structured findings.',
+        role: 'Co-author / researcher.',
+        notes: 'Full paper link can be attached once finalized.',
+        color: 'bg-lilac',
+      },
+      {
+        id: 'creative-games',
+        category: 'creative',
+        tag: 'Creative & Multimedia',
+        title: 'Wake Up, Hannah! The Great Homework Escape & AR Concept',
+        summary: '2D side-scrolling school-themed game concept, Photoshop coursework, and an AR 3D object scanner travel concept.',
+        tech: ['Adobe Photoshop', '2D/3D Game Dev', 'Augmented Reality Concept', 'Graphic Design'],
+        status: 'Concepts / coursework - verify final implementation status.',
+        problem: 'Combining storytelling and interactive visuals in multimedia coursework.',
+        objectives: 'Explore creative software engineering and multimedia design.',
+        role: 'Creative & technical contributor.',
+        notes: 'Only mark as completed once playable builds are verified.',
+        color: 'bg-blush',
+      },
+    ];
+
+    const JOURNAL_ENTRIES = [
+      {
+        category: 'code',
+        date: 'DRAFT 01',
+        title: '[DRAFT / PLACEHOLDER] Fighting CSS until it finally listens',
+        excerpt: 'Placeholder space for a future reflection on layout debugging, responsive grids, and frontend patience.',
+      },
+      {
+        category: 'research',
+        date: 'DRAFT 02',
+        title: '[DRAFT / PLACEHOLDER] Notes from writing an IT capstone paper',
+        excerpt: 'Placeholder space for documenting technical writing lessons, methodology, and team coordination.',
+      },
+      {
+        category: 'learning',
+        date: 'DRAFT 03',
+        title: '[DRAFT / PLACEHOLDER] What systems analysis taught me before coding',
+        excerpt: 'Placeholder space for reflections on requirements gathering and understanding user workflows first.',
+      },
+      {
+        category: 'creative',
+        date: 'DRAFT 04',
+        title: '[DRAFT / PLACEHOLDER] Designing a portfolio like a graphic novel',
+        excerpt: 'Placeholder space for notes on art direction, visual storytelling, and combining IT with creativity.',
+      },
+    ];
+
+    // ---------------------------------------------------------
+    // SPA NAVIGATION WITH INK-WIPE TRANSITION
+    // ---------------------------------------------------------
+    let isTransitioning = false;
+
+    function navigateTo(pageId) {
+      if (isTransitioning) return;
+      const target = document.getElementById('page-' + pageId);
+      if (!target) return;
+
+      const currentActive = document.querySelector('.page-section.active');
+      if (currentActive && currentActive.id === 'page-' + pageId) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      isTransitioning = true;
+      const wipe = document.getElementById('ink-wipe');
+      wipe.classList.remove('wipe-out');
+      wipe.classList.add('wipe-in');
+
+      setTimeout(() => {
+        document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+        target.classList.add('active');
+
+        document.querySelectorAll('.nav-link').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.page === pageId);
+        });
+
+        const mobileLabel = document.getElementById('mobile-page-label');
+        if (mobileLabel) mobileLabel.textContent = pageId.toUpperCase();
+
+        window.scrollTo(0, 0);
+
+        wipe.classList.remove('wipe-in');
+        wipe.classList.add('wipe-out');
+
+        setTimeout(() => {
+          wipe.classList.remove('wipe-out');
+          isTransitioning = false;
+        }, 320);
+      }, 280);
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // PROJECTS RENDER & FILTER + CASE STUDY MODAL
+    // ---------------------------------------------------------
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+
+      grid.innerHTML = items.map(p => `
+        <article
+          onclick="openProjectModal('${p.id}')"
+          class="cursor-pointer group ${p.color} ink-border ink-shadow p-6 flex flex-col justify-between transition-transform hover:-translate-y-1 hover:shadow-[7px_7px_0_#211D28]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[10px] font-bold uppercase bg-ink text-cream px-2 py-0.5">${p.tag}</span>
+              <span class="font-mono text-xs font-bold text-ink group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+            <h3 class="font-display text-2xl uppercase text-ink leading-tight mb-2">${p.title}</h3>
+            <p class="text-sm text-plum leading-relaxed mb-4">${p.summary}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t-2 border-ink/20">
+            ${p.tech.slice(0, 4).map(t => `<span class="bg-paper ink-border px-2 py-0.5 font-mono text-[10px] font-bold">${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterProjects(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-cream', active);
+        btn.classList.toggle('bg-cream', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
+      renderProjects(filter);
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('project-modal-body').innerHTML = `
+        <span class="inline-block bg-rose text-paper font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 mb-3">${p.tag}</span>
+        <h2 class="font-display text-3xl uppercase text-ink leading-tight mb-3">${p.title}</h2>
+        <p class="font-mono text-xs bg-cream ink-border px-3 py-2 mb-5">${p.status}</p>
+        <div class="space-y-4 text-sm text-plum">
+          <div><h3 class="font-mono text-xs font-bold uppercase text-ink mb-1">Problem</h3><p>${p.problem}</p></div>
+          <div><h3 class="font-mono text-xs font-bold uppercase text-ink mb-1">Objectives</h3><p>${p.objectives}</p></div>
+          <div><h3 class="font-mono text-xs font-bold uppercase text-ink mb-1">My Role</h3><p>${p.role}</p></div>
+          <div>
+            <h3 class="font-mono text-xs font-bold uppercase text-ink mb-2">Technologies / Areas</h3>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tech.map(t => `<span class="bg-blush ink-border px-2.5 py-0.5 font-mono text-xs font-bold text-ink">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="bg-plum text-cream ink-border p-4 font-mono text-xs">
+            <strong>Screenshots:</strong> Placeholder - attach verified system screenshots here.
+          </div>
+          <p class="text-xs italic text-rose">${p.notes}</p>
+        </div>
+      `;
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // JOURNAL RENDER & FILTER
+    // ---------------------------------------------------------
+    function renderJournal(filter = 'all') {
+      const list = document.getElementById('journal-list');
+      const items = filter === 'all' ? JOURNAL_ENTRIES : JOURNAL_ENTRIES.filter(j => j.category === filter);
+      list.innerHTML = items.map(j => `
+        <article class="bg-cream ink-border ink-shadow p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold text-rose mb-2">
+              <span class="uppercase">${j.category}</span>
+              <span>${j.date}</span>
+            </div>
+            <h3 class="font-display text-2xl uppercase text-ink leading-snug mb-2">${j.title}</h3>
+            <p class="text-sm text-plum">${j.excerpt}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterJournal(filter) {
+      document.querySelectorAll('.jfilter-btn').forEach(btn => {
+        const active = btn.dataset.jfilter === filter;
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-cream', active);
+        btn.classList.toggle('bg-cream', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
+      renderJournal(filter);
+    }
+
+    // ---------------------------------------------------------
+    // LAB EXPERIMENTS
+    // ---------------------------------------------------------
+    function copyColor(hex) {
+      copyToClipboard(hex);
+      const preview = document.getElementById('palette-preview');
+      const label = document.getElementById('palette-hex');
+      preview.style.background = hex;
+      preview.style.color = (hex === '#211D28' || hex === '#342936' || hex === '#A95C78') ? '#FBF8F5' : '#211D28';
+      label.textContent = `Copied: ${hex}`;
+      showToast(`Copied ${hex}`);
+    }
+
+    function updateSpeechBubble() {
+      const text = document.getElementById('bubble-input').value.trim() || '...';
+      const mood = document.getElementById('bubble-mood').value;
+      const out = document.getElementById('bubble-output');
+      out.textContent = mood === 'dramatic' ? text.toUpperCase() + '!!' : text;
+      out.style.fontStyle = mood === 'whisper' ? 'italic' : 'normal';
+      out.style.fontSize = mood === 'dramatic' ? '1.65rem' : mood === 'whisper' ? '1.1rem' : '1.45rem';
+    }
+
+    function toggleInkReveal() {
+      const box = document.getElementById('ink-reveal-box');
+      box.classList.toggle('ink-reveal-mono');
+    }
+
+    // Magnetic Buttons
+    document.querySelectorAll('.magnetic-btn').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0, 0)';
+      });
+    });
+
+    // ---------------------------------------------------------
+    // HERO MOUSE-REACTIVE PARALLAX
+    // ---------------------------------------------------------
+    const heroStage = document.getElementById('hero-stage');
+    if (heroStage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      heroStage.addEventListener('mousemove', e => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 2;
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;
+        document.querySelectorAll('#hero-stage .parallax-layer').forEach(el => {
+          const depth = parseFloat(el.dataset.depth || '0.03');
+          el.style.transform = `translate(${x * depth * 120}px, ${y * depth * 90}px)`;
+        });
+      });
+    }
+
+    // ---------------------------------------------------------
+    // UTILITIES: CLIPBOARD, TOAST, MODALS, CONTACT FORM
+    // ---------------------------------------------------------
+    function copyToClipboard(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    function copyEmail() {
+      copyToClipboard('marypaulettemarcelo@gmail.com');
+      showToast('Email copied to clipboard!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2200);
+    }
+
+    function openResumeModal() {
+      document.getElementById('resume-modal').classList.remove('hidden');
+    }
+
+    function closeResumeModal() {
+      document.getElementById('resume-modal').classList.add('hidden');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-success').classList.remove('hidden');
+      e.target.reset();
+      showToast('Message received!');
+    }
+
+    // Initialize dynamic sections on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProjects('all');
+      renderJournal('all');
+    });
+  </script>
+</body>
+</html>
